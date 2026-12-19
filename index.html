@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Vinted Sniper</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">PERSONAL DEAL FINDER</p>
+      <h1>Vinted <span>Sniper</span></h1>
+      <p class="sub">Tes trouvailles streetwear, au bon prix.</p>
+    </div>
+    <div class="target">≤ 30 €<small>TAILLE L</small></div>
+  </header>
+
+  <main>
+    <section class="stats">
+      <article><strong id="count">0</strong><span>annonces suivies</span></article>
+      <article><strong id="matches">0</strong><span>dans tes critères</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Ajouter une annonce</h2>
+        <span class="pill">Manuel</span>
+      </div>
+      <p class="hint">Colle le lien Vinted et renseigne les détails vus sur l'annonce. L'application ne se connecte pas à Vinted et ne collecte rien automatiquement.</p>
+      <form id="listingForm">
+        <label>Nom / modèle
+          <input id="name" required placeholder="Ex. Nike Tech Fleece jogger">
+        </label>
+        <div class="two">
+          <label>Prix (€)
+            <input id="price" type="number" min="0" step="0.01" required placeholder="25">
+          </label>
+          <label>Taille
+            <select id="size">
+              <option value="L" selected>L</option><option>XS</option><option>S</option><option>M</option><option>XL</option><option>XXL</option><option>Autre</option>
+            </select>
+          </label>
+        </div>
+        <label>Lien de l'annonce
+          <input id="url" type="url" required placeholder="https://www.vinted.fr/items/...">
+        </label>
+        <button class="primary" type="submit">Ajouter à ma surveillance</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Mes modèles recherchés</h2>
+      </div>
+      <div class="tags">
+        <span>Nike Phenom Elite</span><span>Nike Tech Fleece</span><span>Zabuza</span><span>Under Armour Hybrid</span><span>Nike Tokyo</span>
+      </div>
+      <p class="hint">Budget maximum : 30 € · Taille recherchée : L</p>
+    </section>
+
+    <section class="list-section">
+      <div class="section-head">
+        <h2>Annonces enregistrées</h2>
+        <button id="clear" class="text-btn" type="button">Tout effacer</button>
+      </div>
+      <div id="empty" class="empty">Aucune annonce pour le moment.<br>Ajoute un lien Vinted ci-dessus pour commencer.</div>
+      <div id="listings" class="listings"></div>
+    </section>
+  </main>
+  <footer>Vinted Sniper · outil personnel non affilié à Vinted</footer>
+  <script src="app.js"></script>
+</body>
+</html>
